@@ -1761,11 +1761,11 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0
 script = ExtResource("1_hv6cs")
 prop_rotatable = 1.0
 
-[node name="Armature" parent="." index="0" unique_id=417731738]
+[node name="Armature" parent="." index="0" unique_id=2080574336]
 unique_name_in_owner = true
 transform = Transform3D(-1, -1.509958e-07, -6.600236e-15, 0, -4.371139e-08, 1, -1.509958e-07, 1, 4.371139e-08, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Armature" index="0" unique_id=401028275]
+[node name="Skeleton3D" parent="Armature" index="0" unique_id=962545977]
 unique_name_in_owner = true
 bones/1/position = Vector3(0.03820483, 0.10944296, 0.7429137)
 bones/1/rotation = Quaternion(0.6742096, -0.14968047, -0.14737776, 0.70803744)
@@ -1958,7 +1958,7 @@ bone_idx = 34
 [node name="basic_sword" parent="Armature/Skeleton3D/BoneAttach_HandR" index="0" unique_id=69588649 instance=ExtResource("3_osb87")]
 transform = Transform3D(-2.3130911e-15, 4.3711395e-08, 1, 1, -4.371139e-08, 1.3528116e-14, 4.371141e-08, 1, -4.371128e-08, -0.027520418, 0.09146136, 0.06480719)
 
-[node name="AnimationPlayer" parent="." index="1" unique_id=701382731]
+[node name="AnimationPlayer" parent="." index="1" unique_id=1030346936]
 unique_name_in_owner = true
 root_motion_track = NodePath("Armature/Skeleton3D:root")
 root_motion_local = true
