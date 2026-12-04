@@ -8,6 +8,9 @@ extends CharacterBody3D
 @export var move_startup_time := 0.6
 @export var move_stop_time := 0.3
 
+@export_category("Model")
+@export var alternate_model :PackedScene
+
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @onready var camera_anchor = %CameraAnchor
@@ -23,8 +26,13 @@ var input_attack : bool
 var camera_pivot: Node3D
 var camera: Camera3D
 
+var default_model_scene :PackedScene
+var using_alternate := false
+
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if default_model_scene == null and model != null and not model.scene_file_path.is_empty():
+		default_model_scene = load(model.scene_file_path)
 	_bind_animation_tree()
 
 func _bind_animation_tree():
@@ -48,6 +56,54 @@ func animation_travel(target: String):
 func get_root_motion_position() -> Vector3:
 	return model.get_root_motion_basis() * anim_tree.get_root_motion_position()
 
+func toggle_model():
+	if alternate_model == null or not _is_idle():
+		return
+	var target_scene :PackedScene= alternate_model if not using_alternate else default_model_scene
+	if target_scene == null:
+		return
+	_rebuild_boy(target_scene)
+
+func _is_idle() -> bool:
+	return get_current_animation_state() == "Locomotion" and is_zero_approx(movement_weight)
+
+func _rebuild_boy(scene: PackedScene):
+	var boy_scene_path :String= scene_file_path
+	if boy_scene_path.is_empty():
+		boy_scene_path = "res://objects/boy.tscn"
+	var boy_scene :PackedScene= load(boy_scene_path)
+	if boy_scene == null:
+		return
+	var new_boy = boy_scene.instantiate()
+	var placeholder = new_boy.get_node_or_null("Model")
+	var model_index :int= 0
+	if placeholder != null:
+		model_index = placeholder.get_index()
+		new_boy.remove_child(placeholder)
+		placeholder.free()
+	var new_model = scene.instantiate()
+	new_model.name = "Model"
+	new_boy.add_child(new_model)
+	new_boy.move_child(new_model, model_index)
+	new_boy.position = position
+	new_boy.rotation = rotation
+	new_boy.velocity = velocity
+	new_boy.movement_weight = movement_weight
+	new_boy.default_model_scene = default_model_scene
+	new_boy.using_alternate = not using_alternate
+	new_boy.camera_pivot = camera_pivot
+	new_boy.camera = camera
+	var parent = get_parent()
+	var boy_index :int= get_index()
+	var boy_name :String= name
+	parent.remove_child(self)
+	new_boy.name = boy_name
+	parent.add_child(new_boy)
+	parent.move_child(new_boy, boy_index)
+	if camera_pivot != null:
+		camera_pivot.set("target", new_boy.camera_anchor)
+	queue_free()
+
 func _unhandled_input(event):
 	if camera == null:
 		return
@@ -55,8 +111,11 @@ func _unhandled_input(event):
 		var horizontal :float= -event.relative.x * mouse_sensitivity
 		var vertical   :float= -event.relative.y * mouse_sensitivity
 		camera_input = Vector2(horizontal, vertical)
-	if event is InputEventKey and event.keycode == KEY_ESCAPE and event.pressed:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ESCAPE:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		elif event.keycode == KEY_TAB:
+			toggle_model()
 
 func _process(_delta):
 	camera_input = Vector2.ZERO

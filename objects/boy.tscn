@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cgad7epgwwwbm" path="res://scripts/boy.gd" id="1_pulvw"]
 [ext_resource type="PackedScene" uid="uid://b036bp2t1wise" path="res://models/ual/ual_character.tscn" id="3_pulvw"]
 [ext_resource type="Texture2D" uid="uid://cjhvgfrj4k7mi" path="res://textures/arrow.png" id="3_y8tr7"]
+[ext_resource type="PackedScene" uid="uid://bb5r5kccyyr3e" path="res://models/character/joker.tscn" id="4_joker"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gp7pn"]
 height = 1.8244629
@@ -10,19 +11,20 @@ height = 1.8244629
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_attack"]
 animation = &"actions/basic_attack"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
-animation = &"actions/idle"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jog"]
 animation = &"actions/jog"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
+animation = &"actions/idle"
+
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_locomotion"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_idle")
-blend_point_0/pos = 0.0
-blend_point_0/name = &"idle"
-blend_point_1/node = SubResource("AnimationNodeAnimation_jog")
-blend_point_1/pos = 1.0
-blend_point_1/name = &"jog"
+sync_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_jog")
+blend_point_0/pos = 1.0
+blend_point_0/name = &"jog"
+blend_point_1/node = SubResource("AnimationNodeAnimation_idle")
+blend_point_1/pos = 0.0
+blend_point_1/name = &"idle"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_start"]
 advance_mode = 2
@@ -48,9 +50,9 @@ graph_offset = Vector2(42, -3)
 [node name="Boy" type="CharacterBody3D" unique_id=410571154]
 script = ExtResource("1_pulvw")
 move_startup_time = 0.12
+alternate_model = ExtResource("3_pulvw")
 
-[node name="Model" parent="." unique_id=88673691 instance=ExtResource("3_pulvw")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+[node name="Model" parent="." unique_id=88673691 instance=ExtResource("4_joker")]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=546972569]
 transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, 0, 0.069291085, 0)
@@ -68,9 +70,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3809782, 0)
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1203957887]
 unique_name_in_owner = true
-root_node = NodePath("../Model")
+root_node = NodePath("%AnimationTree/../Model")
 root_motion_track = NodePath("Armature/Skeleton3D:root")
 callback_mode_process = 0
 tree_root = SubResource("AnimationNodeStateMachine_actions")
 advance_expression_base_node = NodePath("../Model")
 anim_player = NodePath("../Model/AnimationPlayer")
+parameters/Locomotion/blend_position = 0.89902914

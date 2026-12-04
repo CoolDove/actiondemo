@@ -32,6 +32,13 @@ func get_root_motion_basis() -> Basis:
 	return global_transform.basis
 
 func get_root_motion_track() -> NodePath:
-	if skeleton_3d == null or boneid_root < 0:
+	if anim_player == null or skeleton_3d == null or boneid_root < 0:
 		return NodePath()
-	return NodePath(str(get_path_to(skeleton_3d)) + ":" + skeleton_3d.get_bone_name(boneid_root))
+	var bone_name :String= skeleton_3d.get_bone_name(boneid_root)
+	for anim_name in anim_player.get_animation_list():
+		var anim :Animation= anim_player.get_animation(anim_name)
+		for i in anim.get_track_count():
+			var track_path :NodePath= anim.track_get_path(i)
+			if str(track_path).ends_with(":" + bone_name):
+				return track_path
+	return NodePath(str(get_path_to(skeleton_3d)) + ":" + bone_name)
