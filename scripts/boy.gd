@@ -12,7 +12,7 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @onready var camera_anchor = %CameraAnchor
 @onready var model: ChrModel = $Model
-@onready var anim_tree :AnimationTree= model.anim_tree
+@onready var anim_tree :AnimationTree= %AnimationTree
 
 var camera_input: Vector2
 var move_input: Vector2
@@ -25,6 +25,28 @@ var camera: Camera3D
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_bind_animation_tree()
+
+func _bind_animation_tree():
+	if model == null or model.anim_player == null:
+		return
+	anim_tree.anim_player = anim_tree.get_path_to(model.anim_player)
+	anim_tree.root_node = anim_tree.get_path_to(model)
+	anim_tree.advance_expression_base_node = anim_tree.get_path_to(model)
+	anim_tree.root_motion_track = model.get_root_motion_track()
+
+func get_state_machine() -> AnimationNodeStateMachinePlayback:
+	return anim_tree["parameters/playback"]
+
+func get_current_animation_state() -> StringName:
+	var state_machine :AnimationNodeStateMachinePlayback= get_state_machine()
+	return state_machine.get_current_node()
+
+func animation_travel(target: String):
+	get_state_machine().travel(target)
+
+func get_root_motion_position() -> Vector3:
+	return model.get_root_motion_basis() * anim_tree.get_root_motion_position()
 
 func _unhandled_input(event):
 	if camera == null:
@@ -68,15 +90,15 @@ func _physics_process(delta):
 			var target_direction = (cam_right * move_input.x + cam_forward * -move_input.y).normalized()
 			var target_angle := atan2(target_direction.x, target_direction.z)
 			rotation.y = lerp_angle(rotation.y, target_angle, rotation_speed * delta * model.prop_rotatable)
-			if model.prop_cancellable_by_move && model.get_current_animattion_state() != "Locomotion":
-				model.get_state_machine().next()
+			if model.prop_cancellable_by_move && get_current_animation_state() != "Locomotion":
+				get_state_machine().next()
 
 		var velocity_y := velocity.y
-		var root_motion_position :Vector3= model.get_root_motion_position()
+		var root_motion_position :Vector3= get_root_motion_position()
 		velocity = root_motion_position / delta
 		velocity.y = velocity_y
 
 		if input_attack:
-			model.animation_travel("Action")
+			animation_travel("Action")
 			input_attack = false
 	move_and_slide()

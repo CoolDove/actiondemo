@@ -7,6 +7,44 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gp7pn"]
 height = 1.8244629
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_attack"]
+animation = &"actions/basic_attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
+animation = &"actions/idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jog"]
+animation = &"actions/jog"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_locomotion"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_idle")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_jog")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"jog"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_start"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_action"]
+xfade_time = 0.3
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_back"]
+xfade_time = 0.3
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_actions"]
+states/Action/node = SubResource("AnimationNodeAnimation_attack")
+states/Action/position = Vector2(596.9999, 88.56154)
+states/End/position = Vector2(219.68, 159.20001)
+states/Locomotion/node = SubResource("AnimationNodeBlendSpace1D_locomotion")
+states/Locomotion/position = Vector2(378.8, 88.64641)
+states/Start/position = Vector2(219.2, 88.8)
+transitions = ["Start", "Locomotion", SubResource("AnimationNodeStateMachineTransition_start"), "Locomotion", "Action", SubResource("AnimationNodeStateMachineTransition_action"), "Action", "Locomotion", SubResource("AnimationNodeStateMachineTransition_back")]
+graph_offset = Vector2(42, -3)
+
 [node name="Boy" type="CharacterBody3D" unique_id=410571154]
 script = ExtResource("1_pulvw")
 move_startup_time = 0.12
@@ -27,3 +65,12 @@ shape = SubResource("CapsuleShape3D_gp7pn")
 [node name="CameraAnchor" type="Node3D" parent="." unique_id=454716672]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3809782, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1203957887]
+unique_name_in_owner = true
+root_node = NodePath("../Model")
+root_motion_track = NodePath("Armature/Skeleton3D:root")
+callback_mode_process = 0
+tree_root = SubResource("AnimationNodeStateMachine_actions")
+advance_expression_base_node = NodePath("../Model")
+anim_player = NodePath("../Model/AnimationPlayer")

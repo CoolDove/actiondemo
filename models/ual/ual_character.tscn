@@ -1755,44 +1755,6 @@ _data = {
 &"jog": SubResource("Animation_t37f8")
 }
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iu31a"]
-animation = &"actions/basic_attack"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q37w3"]
-animation = &"actions/idle"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_osb87"]
-animation = &"actions/jog"
-
-[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_q37w3"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_q37w3")
-blend_point_0/pos = 0.0
-blend_point_0/name = &"idle"
-blend_point_1/node = SubResource("AnimationNodeAnimation_osb87")
-blend_point_1/pos = 1.0
-blend_point_1/name = &"jog"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_q37w3"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4h6mp"]
-xfade_time = 0.3
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_osb87"]
-xfade_time = 0.3
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_pulvw"]
-states/Action/node = SubResource("AnimationNodeAnimation_iu31a")
-states/Action/position = Vector2(596.9999, 88.56154)
-states/End/position = Vector2(219.68, 159.20001)
-states/Locomotion/node = SubResource("AnimationNodeBlendSpace1D_q37w3")
-states/Locomotion/position = Vector2(378.8, 88.64641)
-states/Start/position = Vector2(219.2, 88.8)
-transitions = ["Start", "Locomotion", SubResource("AnimationNodeStateMachineTransition_q37w3"), "Locomotion", "Action", SubResource("AnimationNodeStateMachineTransition_4h6mp"), "Action", "Locomotion", SubResource("AnimationNodeStateMachineTransition_osb87")]
-graph_offset = Vector2(42, -3)
-
 [node name="Character" unique_id=88673691 instance=ExtResource("1_kt6o1")]
 script = ExtResource("1_hv6cs")
 prop_rotatable = 1.0
@@ -2004,12 +1966,3 @@ libraries/UAL1_Standard_RM = ExtResource("3_q37w3")
 libraries/actions = SubResource("AnimationLibrary_iu31a")
 metadata/aktion_default_track_filter = "Armature/Skeleton3D"
 
-[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=1405563880]
-unique_name_in_owner = true
-root_node = NodePath("%AnimationTree/..")
-root_motion_track = NodePath("Armature/Skeleton3D:root")
-callback_mode_process = 0
-tree_root = SubResource("AnimationNodeStateMachine_pulvw")
-advance_expression_base_node = NodePath("..")
-anim_player = NodePath("../AnimationPlayer")
-parameters/Locomotion/blend_position = 0.7039864

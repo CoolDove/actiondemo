@@ -4,16 +4,16 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://yodg5013tgfd"
-path="res://.godot/imported/dmc3-saveicon-joker.blend-1db2b5d732eaaf3a78e536d37c78ef14.scn"
+path="res://.godot/imported/joker.blend-338f8c5da8081116d114b219067cbe1d.scn"
 
 [deps]
 
-source_file="res://models/character/dmc3-saveicon-joker.blend"
-dest_files=["res://.godot/imported/dmc3-saveicon-joker.blend-1db2b5d732eaaf3a78e536d37c78ef14.scn"]
+source_file="res://models/character/joker.blend"
+dest_files=["res://.godot/imported/joker.blend-338f8c5da8081116d114b219067cbe1d.scn"]
 
 [params]
 
-nodes/root_type="Node3D"
+nodes/root_type="res://models/chr_model.gd"
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
@@ -40,17 +40,6 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
-"meshes": {
-"dmc3-saveicon-joker_Mesh": {
-"generate/lightmap_uv": 0,
-"generate/lods": 0,
-"generate/shadow_meshes": 0,
-"lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": true,
-"save_to_file/fallback_path": "./joker.tscn",
-"save_to_file/path": "uid://1jfgk0ok2quf"
-}
-},
 "nodes": {
 "PATH:Skeleton3D": {
 "rest_pose/load_pose": 1,
