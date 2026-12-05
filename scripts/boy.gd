@@ -10,6 +10,7 @@ extends CharacterBody3D
 
 @export_category("Model")
 @export var alternate_model :PackedScene
+@export var third_model :PackedScene
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -27,7 +28,6 @@ var camera_pivot: Node3D
 var camera: Camera3D
 
 var default_model_scene :PackedScene
-var using_alternate := false
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -57,12 +57,32 @@ func get_root_motion_position() -> Vector3:
 	return model.get_root_motion_basis() * anim_tree.get_root_motion_position()
 
 func toggle_model():
-	if alternate_model == null or not _is_idle():
+	if not _is_idle():
 		return
-	var target_scene :PackedScene= alternate_model if not using_alternate else default_model_scene
-	if target_scene == null:
+	var scenes :Array[PackedScene] = _get_model_scenes()
+	if scenes.size() < 2:
 		return
-	_rebuild_boy(target_scene)
+	var current_index = _get_current_model_index(scenes)
+	_rebuild_boy(scenes[(current_index + 1) % scenes.size()])
+
+func _get_model_scenes() -> Array[PackedScene]:
+	var scenes :Array[PackedScene] = []
+	if default_model_scene != null:
+		scenes.append(default_model_scene)
+	if alternate_model != null:
+		scenes.append(alternate_model)
+	if third_model != null:
+		scenes.append(third_model)
+	return scenes
+
+func _get_current_model_index(scenes: Array[PackedScene]) -> int:
+	if model == null:
+		return -1
+	var current_path :String = model.scene_file_path
+	for i in scenes.size():
+		if scenes[i].resource_path == current_path:
+			return i
+	return -1
 
 func _is_idle() -> bool:
 	return get_current_animation_state() == "Locomotion" and is_zero_approx(movement_weight)
@@ -90,7 +110,6 @@ func _rebuild_boy(scene: PackedScene):
 	new_boy.velocity = velocity
 	new_boy.movement_weight = movement_weight
 	new_boy.default_model_scene = default_model_scene
-	new_boy.using_alternate = not using_alternate
 	new_boy.camera_pivot = camera_pivot
 	new_boy.camera = camera
 	var parent = get_parent()

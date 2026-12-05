@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b036bp2t1wise" path="res://models/ual/ual_character.tscn" id="3_pulvw"]
 [ext_resource type="Texture2D" uid="uid://cjhvgfrj4k7mi" path="res://textures/arrow.png" id="3_y8tr7"]
 [ext_resource type="PackedScene" uid="uid://bb5r5kccyyr3e" path="res://models/character/joker.tscn" id="4_joker"]
+[ext_resource type="PackedScene" uid="uid://b0ts6hru8jlgh" path="res://models/character/trish.tscn" id="5_trish"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gp7pn"]
 height = 1.8244629
@@ -51,6 +52,7 @@ graph_offset = Vector2(42, -3)
 script = ExtResource("1_pulvw")
 move_startup_time = 0.12
 alternate_model = ExtResource("3_pulvw")
+third_model = ExtResource("5_trish")
 
 [node name="Model" parent="." unique_id=88673691 instance=ExtResource("4_joker")]
 
