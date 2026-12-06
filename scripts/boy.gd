@@ -12,6 +12,7 @@ extends CharacterBody3D
 @export var alternate_model :PackedScene
 @export var third_model :PackedScene
 @export var fourth_model :PackedScene
+@export var fifth_model :PackedScene
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -76,6 +77,8 @@ func _get_model_scenes() -> Array[PackedScene]:
 		scenes.append(third_model)
 	if fourth_model != null:
 		scenes.append(fourth_model)
+	if fifth_model != null:
+		scenes.append(fifth_model)
 	return scenes
 
 func _get_current_model_index(scenes: Array[PackedScene]) -> int:

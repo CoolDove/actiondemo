@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bb5r5kccyyr3e" path="res://models/character/joker.tscn" id="4_joker"]
 [ext_resource type="PackedScene" uid="uid://b0ts6hru8jlgh" path="res://models/character/trish.tscn" id="5_trish"]
 [ext_resource type="PackedScene" uid="uid://b54jmvbjdsmj4" path="res://models/character/jack.tscn" id="6_jack"]
+[ext_resource type="PackedScene" uid="uid://c5ykoq8t0ehoh" path="res://models/character/zeus.tscn" id="7_zeus"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gp7pn"]
 height = 1.8244629
@@ -55,6 +56,7 @@ move_startup_time = 0.12
 alternate_model = ExtResource("3_pulvw")
 third_model = ExtResource("5_trish")
 fourth_model = ExtResource("6_jack")
+fifth_model = ExtResource("7_zeus")
 
 [node name="Model" parent="." unique_id=88673691 instance=ExtResource("4_joker")]
 
