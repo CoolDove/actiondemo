@@ -4,6 +4,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://dtp743vol2n3l" path="res://models/character/animations.blend" id="2_iq33u"]
 [ext_resource type="Texture2D" uid="uid://byevq7ltbstix" path="res://models/character/textures/icon00_ico.png" id="3_cluwh"]
 [ext_resource type="Script" uid="uid://lwrnsq0vuxh" path="res://models/chr_model.gd" id="3_model"]
+[ext_resource type="AnimationLibrary" uid="uid://bj4c2826jg28p" path="res://models/animations/anim_swing_hammer.glb" id="4_100i4"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_cluwh"]
 radius = 0.037430782
@@ -1408,14 +1409,45 @@ script = ExtResource("3_model")
 prop_rotatable = 1.0
 prop_cancellable_by_move = true
 
-[node name="cube left" parent="GeneralSkeleton" parent_id_path=PackedInt32Array(290437787) index="0" unique_id=791972618]
+[node name="GeneralSkeleton" parent="." index="0" unique_id=1302192148]
+bones/2/position = Vector3(0.00050898094, 2.2768974e-05, -0.00060821325)
+bones/2/rotation = Quaternion(0.11881025, 0.06306121, 0.004853096, 0.99090064)
+bones/3/rotation = Quaternion(0.030653937, -0.029762482, -0.0025170015, 0.9990837)
+bones/4/rotation = Quaternion(0.010288062, -0.060426388, -0.01425583, 0.99801785)
+bones/5/rotation = Quaternion(0.008555508, -0.00038631, 0.0133364955, 0.9998744)
+bones/6/rotation = Quaternion(0.6375241, 0.29298282, 0.59565437, -0.39104974)
+bones/7/rotation = Quaternion(0.3822093, 0.83645177, -0.37614572, -0.11304434)
+bones/8/rotation = Quaternion(0.16566342, -0.6341511, 0.15147358, 0.739908)
+bones/9/rotation = Quaternion(-0.05338837, 0.9962008, 0.0485701, 0.04873047)
+bones/10/rotation = Quaternion(0.20657551, 0.055414207, -0.021282582, 0.9766283)
+bones/11/rotation = Quaternion(0.30449393, -0.22246799, 0.09555903, 0.9212274)
+bones/12/rotation = Quaternion(0.015197782, 0.9032215, 0.22059354, 0.3678295)
+bones/13/rotation = Quaternion(0.6004104, -0.30781004, -0.5738729, -0.4641447)
+bones/14/rotation = Quaternion(-0.15419303, 0.93907255, -0.2910179, 0.09836677)
+bones/15/rotation = Quaternion(0.2625812, 0.53478414, -0.34616116, 0.7247272)
+bones/16/rotation = Quaternion(-0.01256115, 0.34157318, -0.10590647, 0.93378466)
+bones/17/rotation = Quaternion(0.20657551, -0.055414207, 0.021282582, 0.9766283)
+bones/18/rotation = Quaternion(0.30449393, 0.22246799, -0.09555903, 0.9212274)
+bones/19/rotation = Quaternion(0.015197782, -0.9032215, -0.22059354, 0.3678295)
+bones/20/rotation = Quaternion(0.12145139, -0.041523162, -0.017090322, 0.9915812)
+bones/21/rotation = Quaternion(0.047140054, 0.30509925, -0.053008042, 0.9496749)
+bones/22/rotation = Quaternion(0.23991567, 0.30711755, 0.9171857, -0.083003655)
+bones/23/rotation = Quaternion(-0.010863613, 0.967164, -0.2534554, -0.01536616)
+bones/24/rotation = Quaternion(-0.059381865, 0.74507904, -0.6591054, 0.08313272)
+bones/25/rotation = Quaternion(0.02073017, 0.97254014, 0.1739891, -0.15317924)
+bones/26/rotation = Quaternion(-0.20323612, 0.23170465, 0.9378546, 0.15948915)
+bones/27/rotation = Quaternion(0.014229065, 0.9738475, -0.22544679, 0.024337841)
+bones/28/rotation = Quaternion(0.20975359, 0.6750207, -0.68915176, -0.15943779)
+bones/29/rotation = Quaternion(-0.04390362, 0.94455636, 0.097029686, 0.310598)
+
+[node name="cube left" parent="GeneralSkeleton" index="0" unique_id=2001915303]
 visible = false
 
-[node name="cube right" parent="GeneralSkeleton" parent_id_path=PackedInt32Array(290437787) index="1" unique_id=637006255]
+[node name="cube right" parent="GeneralSkeleton" index="1" unique_id=1619415108]
 visible = false
 
-[node name="Bone-Head" type="BoneAttachment3D" parent="GeneralSkeleton" parent_id_path=PackedInt32Array(290437787) index="3" unique_id=2077688326]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.179733e-08, 1.0546727, 0.09680208)
+[node name="Bone-Head" type="BoneAttachment3D" parent="GeneralSkeleton" index="3" unique_id=2077688326]
+transform = Transform3D(0.8822715, 0.14631644, 0.4474242, 0.17289296, 0.78332275, -0.59708774, -0.4378413, 0.60415, 0.6658062, 0.00013351627, 0.5576471, 0.2839222)
 bone_name = "Head"
 bone_idx = 21
 
@@ -1483,4 +1515,5 @@ skeleton = NodePath("../../../..")
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_qehex")
 libraries/actions = SubResource("AnimationLibrary_oj1ts")
+libraries/anim_swing_hammer = ExtResource("4_100i4")
 libraries/animations = ExtResource("2_iq33u")
