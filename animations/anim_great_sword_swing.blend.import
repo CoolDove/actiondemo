@@ -4,12 +4,12 @@ importer="animation_library"
 importer_version=1
 type="AnimationLibrary"
 uid="uid://bc4rqnuscdq48"
-path="res://.godot/imported/anim_great_sword_swing.blend-d0e58ccf262a45757487cbe5ec73a78a.res"
+path="res://.godot/imported/anim_great_sword_swing.blend-fe1cf4d71160e7b23b0f7c18f283dc41.res"
 
 [deps]
 
-source_file="res://models/animations/anim_great_sword_swing.blend"
-dest_files=["res://.godot/imported/anim_great_sword_swing.blend-d0e58ccf262a45757487cbe5ec73a78a.res"]
+source_file="res://animations/anim_great_sword_swing.blend"
+dest_files=["res://.godot/imported/anim_great_sword_swing.blend-fe1cf4d71160e7b23b0f7c18f283dc41.res"]
 
 [params]
 

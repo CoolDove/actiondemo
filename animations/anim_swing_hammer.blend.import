@@ -4,12 +4,12 @@ importer="animation_library"
 importer_version=1
 type="AnimationLibrary"
 uid="uid://bv4q7diyu76ex"
-path="res://.godot/imported/anim_swing_hammer.blend-56a73c387a9f7fd06a08d6f4a03b9cdf.res"
+path="res://.godot/imported/anim_swing_hammer.blend-5cf2f0007876d340342c500847802fc2.res"
 
 [deps]
 
-source_file="res://models/animations/anim_swing_hammer.blend"
-dest_files=["res://.godot/imported/anim_swing_hammer.blend-56a73c387a9f7fd06a08d6f4a03b9cdf.res"]
+source_file="res://animations/anim_swing_hammer.blend"
+dest_files=["res://.godot/imported/anim_swing_hammer.blend-5cf2f0007876d340342c500847802fc2.res"]
 
 [params]
 
