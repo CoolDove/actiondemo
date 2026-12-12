@@ -13,7 +13,8 @@ Godot 4.7 3D action-game exploration project. Early-stage; editor-driven workflo
 | Path | Purpose |
 |------|---------|
 | `action.tscn` | Main scene (root: `Node3D`). Entrypoint set in `project.godot`. |
-| `scripts/` | GDScript files. Currently only `boy.gd` (CharacterBody3D stub). |
+| `scripts/` | GDScript: `hero.gd` (玩家基类), `hero_brucelee.gd` (双截棍主角), `enemy.gd` (敌人, 300 HP), `camera.gd`. |
+| `objects/` | 可实例化角色场景：`hero.tscn` (BruceLee 主角), `enemy_joker.tscn`. |
 | `animation/` | FBX models + animations (Mixamo imports). `.fbx.import` files contain Godot import settings. |
 | `.godot/` | Editor cache. Git-ignored. Never commit. |
 
@@ -43,12 +44,21 @@ No command-line build or test commands exist yet.
 ## Key scene structure (`action.tscn`)
 
 - `ActionScene` (Node3D root)
-  - `CSGBox3D` — floor/platform
-  - `Boy` (CharacterBody3D, script: `scripts/boy.gd`)
-    - `Visual` — FBX model instance (`animation/UAL1_Standard.fbx`)
+  - `CSGCombiner3D` — floor/platform
+  - `Hero` (CharacterBody3D, `objects/hero.tscn`, script: `scripts/hero_brucelee.gd`)
+    - `Model` — BruceLee 模型 (`models/character/brucelee.tscn`)
     - `CollisionShape3D` — CapsuleShape3D
-  - `Camera3D`
+    - `CameraAnchor` / `AnimationTree`
+  - `Enemy` (CharacterBody3D, `objects/enemy_joker.tscn`, script: `scripts/enemy.gd`)
+    - `Model` — Joker 模型, `HealthLabel` — 头顶血量
+  - `CameraPivot` → `Camera3D`
   - `DirectionalLight3D`
+
+## Combat (temporary)
+
+- `Hero.attack()` 播放攻击动画并在 `attack_hit_window` 窗口内做一次球形查询（`attack_radius`/`attack_reach`），对带 `take_damage()` 的节点造成 `attack_damage` 伤害，每次攻击每个目标只结算一次。
+- BruceLee：100 伤害 / 0.55s 攻击片段（`anim_shuangjiegun/combo1 atk1`）。
+- `Enemy`：默认 `max_health = 300`，生命归零后 1s 消失；攻击判定通过碰撞层 2（`attack_collision_mask`）找到敌人。
 
 ## Notes
 
