@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://bpkcjwxoino5f" path="res://models/character/jack.blend" id="1_jack"]
 [ext_resource type="PackedScene" uid="uid://cuxqo0mn1w2m7" path="res://models/weapons/great_sword/great_sword.glb" id="3_inenr"]
-[ext_resource type="AnimationLibrary" uid="uid://dmluemml8jphj" path="res://models/character/animations_pt1.blend" id="3_ix7gx"]
+[ext_resource type="AnimationLibrary" uid="uid://dmluemml8jphj" path="res://animations/animations_pt1.blend" id="3_ix7gx"]
 [ext_resource type="Script" uid="uid://lwrnsq0vuxh" path="res://models/chr_model.gd" id="3_model"]
 [ext_resource type="AnimationLibrary" uid="uid://bc4rqnuscdq48" path="res://animations/anim_great_sword_swing.blend" id="3_s0fkj"]
-[ext_resource type="AnimationLibrary" uid="uid://cyor82odyhvmy" path="res://models/character/animations_pt2.blend" id="4_v48pl"]
+[ext_resource type="AnimationLibrary" uid="uid://cyor82odyhvmy" path="res://animations/animations_pt2.blend" id="4_v48pl"]
 
 [sub_resource type="Animation" id="Animation_5n0pz"]
 resource_name = "RESET"
